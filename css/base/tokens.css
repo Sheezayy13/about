@@ -12,7 +12,8 @@
 
 :root {
   /* Typography */
-  --font-display: 'Bricolage Grotesque', 'Manrope', system-ui, sans-serif;
+  --font-display: 'Bagel Fat One', 'Arial Rounded MT Bold', 'Nunito', system-ui, sans-serif;
+  --display-weight: 400; /* this font only comes in one (very bold) weight */
   --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --text-xs: 0.8125rem;

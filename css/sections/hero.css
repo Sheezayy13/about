@@ -36,9 +36,9 @@
 }
 
 .hero__name {
-  --room: 0.7; /* share of the screen height the name may use */
+  --room: 0.62; /* share of the screen height the name may use */
   margin-block: auto;
-  padding-top: 0.1em;
+  padding-block: 0.1em 0.12em; /* room for the animals and the tail of the q */
   line-height: 0.82;
   color: var(--m1);
   transition: color var(--duration) ease;
@@ -76,6 +76,14 @@
   max-width: 34ch;
   font-size: var(--text-sm);
   color: var(--text-muted);
+}
+
+.hero__tilt {
+  margin-top: var(--space-4);
+}
+
+.hero__tilt[hidden] {
+  display: none;
 }
 
 @media (min-width: 60rem) {

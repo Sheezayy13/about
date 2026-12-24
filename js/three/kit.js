@@ -88,8 +88,8 @@ const slope = (sdf, x, y, z) => {
   return g.map((n) => n / l);
 };
 
-/** Turns a distance function into triangles (naive surface nets). */
-export function sculpt(sdf, [min, max], step = 0.06) {
+/** Turns a distance function into triangles (naive surface nets). `uphill` is its direction, if there's a quick way to know it. */
+export function sculpt(sdf, [min, max], step = 0.06, uphill = (x, y, z) => slope(sdf, x, y, z)) {
   const n = min.map((low, i) => Math.ceil((max[i] - low) / step) + 1);
   const at = (i, j, k) => i + n[0] * (j + n[1] * k);
   const field = new Float32Array(n[0] * n[1] * n[2]);
@@ -122,13 +122,13 @@ export function sculpt(sdf, [min, max], step = 0.06) {
         if (!crossings) continue;
         let p = [i, j, k].map((cell, c) => min[c] + (cell + sum[c] / crossings) * step);
         for (let pass = 0; pass < 2; pass++) {
-          const g = slope(sdf, ...p);
+          const g = uphill(...p);
           const d = sdf(...p);
           p = p.map((value, c) => value - g[c] * d * 0.8);
         }
         ids[at(i, j, k)] = points.length;
         points.push(p);
-        normals.push(slope(sdf, ...p));
+        normals.push(uphill(...p));
       }
 
   const index = [];

@@ -256,5 +256,5 @@ export function buildCharacter(id) {
 
   const furs = [];
   figure.traverse((m) => m.userData.fur && furs.push(m));
-  return { id, furs, root: pivot([0, 0, 0], figure), figure, head, eyes, ears, arms, whiskers: fine?.material };
+  return { id, furs, root: pivot([0, 0, 0], figure), figure, head, eyes, ears, arms, nose: noseMesh, whiskers: fine?.material };
 }

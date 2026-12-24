@@ -17,10 +17,10 @@
 
 .timeline__org {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: var(--display-weight);
   font-size: var(--text-3xl);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .timeline__period {

@@ -53,7 +53,7 @@
 
 .fact__value {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: var(--display-weight);
   font-size: var(--text-2xl);
   line-height: 1;
 }

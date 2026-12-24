@@ -44,7 +44,8 @@ export function initMood(moods) {
     root.classList.add('is-splashing');
     document
       .startViewTransition(() => apply(mood))
-      .finished.finally(() => root.classList.remove('is-splashing'));
+      .finished.catch(() => {}) // skipped, e.g. because the window was resized
+      .finally(() => root.classList.remove('is-splashing'));
   };
 
   options.forEach((option) => option.addEventListener('click', (event) => setMood(option.dataset.moodOption, event)));

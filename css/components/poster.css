@@ -1,9 +1,9 @@
 /* Poster lettering (js/features/lettering.js). The script sets the font size. */
 
 [data-poster] {
-  font-weight: 800;
+  font-weight: var(--display-weight);
   line-height: 0.92;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.005em;
   text-wrap: nowrap;
   opacity: 0;
 }
@@ -48,6 +48,14 @@
     opacity: 1;
     transform: none;
   }
+}
+
+/* Its 3D twin is drawn on the stage; this one stays for selecting and screen readers */
+[data-poster].is-3d .poster__letter {
+  opacity: 1;
+  color: transparent;
+  transform: none;
+  transition: none;
 }
 
 /* The bottom edge of a seat is where an animal's feet go */

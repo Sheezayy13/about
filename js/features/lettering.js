@@ -6,6 +6,7 @@
  *   data-perches='{"calm":3}'             put an animal's seat on the nth letter
  *
  * Letters rise in when first seen and dip a little when an animal lands on them.
+ * With WebGL, js/three/letters.js then inflates them into 3D balloons.
  */
 import { Spring } from '../lib/spring.js';
 
@@ -44,6 +45,7 @@ class Poster {
       node.textContent.split(/\s+/).filter(Boolean).map((text) => ({ text, strong: node.nodeName === 'EM' })),
     );
     this.perches = JSON.parse(element.dataset.perches ?? '{}');
+    this.version = 0; // goes up whenever letters move, for the 3D twins in js/three/letters.js
     element.setAttribute('aria-label', element.textContent.trim().replace(/\s+/g, ' '));
     this.build();
   }
@@ -97,6 +99,7 @@ class Poster {
       size = Math.min(((this.width - 2) / longest) * size, tallest);
     }
     element.style.fontSize = `${size}px`;
+    this.version += 1;
   }
 }
 
@@ -120,7 +123,7 @@ function press(letter, force) {
 
 export async function initLettering() {
   // Letters are measured, so give the font a moment. If it's late, fit again when it arrives.
-  const font = document.fonts.load("800 100px 'Bricolage Grotesque'").catch(() => {});
+  const font = document.fonts.load("400 100px 'Bagel Fat One'").catch(() => {});
   await Promise.race([font, new Promise((resolve) => setTimeout(resolve, 900))]);
   const posters = [...document.querySelectorAll('[data-poster]')].map((element) => new Poster(element));
   document.documentElement.classList.add('has-lettering');
@@ -130,7 +133,7 @@ export async function initLettering() {
     document.dispatchEvent(new CustomEvent('seatschange'));
   };
   small.addEventListener('change', rebuild);
-  if (!document.fonts.check("800 100px 'Bricolage Grotesque'")) font.then(rebuild);
+  if (!document.fonts.check("400 100px 'Bagel Fat One'")) font.then(rebuild);
   const observer = new ResizeObserver(() => posters.forEach((poster) => poster.element.clientWidth !== poster.width && poster.fit()));
   posters.forEach((poster) => observer.observe(poster.element));
   let height = window.innerHeight;
@@ -151,4 +154,5 @@ export async function initLettering() {
     { rootMargin: '0px 0px -8% 0px' },
   );
   posters.forEach((poster) => seen.observe(poster.element));
+  return posters;
 }

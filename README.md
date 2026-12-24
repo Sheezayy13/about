@@ -2,8 +2,9 @@
 
 A poster-style portfolio built with plain HTML, CSS and JavaScript. No build step; the 3D uses [three.js](https://threejs.org) from a CDN.
 
-Big, bold lettering does the talking, and three tiny furry animals live on it: a panda (calm), a bunny (dreamy) and a ginger cat (bold).
-The current mood's animal follows the visitor's cursor, runs along the lines on the page and jumps out of the screen now and then; in the joy mood all three follow.
+Big bubbly lettering, inflated into glossy 3D balloons, does the talking, and three tiny furry animals live on it: a panda (calm), a bunny (dreamy) and a ginger cat (bold).
+The current mood's animal follows the visitor's cursor, runs along the tops of the letters and jumps out of the screen now and then; in the joy mood all three follow.
+With a mouse they can be stroked, picked up and thrown. On a phone, tilting it makes the text lean and the animals slide off; hold it level and they climb back.
 Picking a mood, or tapping an animal, re-colours the site. The site is dark by default, with a light mode toggle in the header.
 
 ## Run it locally
@@ -48,9 +49,11 @@ js/
   sections/index.js     ★ Page outline — reorder/add/remove sections here
   sections/*.js         One module per section: content in, HTML out
   components/*.js       Reusable pieces (section frame, header, footer, tags, icons)
-  features/*.js         Behaviour: theme, mood, nav, scroll reveal, poster lettering, copy email
+  features/*.js         Behaviour: theme, mood, nav, scroll reveal, poster lettering, phone tilt, copy email
   three/characters.js   ★ The three animals: shapes, coat colours, faces
   three/stage.js        Places and animates the characters on the page
+  three/letters.js      Inflates the poster lettering into 3D balloons
+  three/tumble.js       Falling, bouncing and piling up
   three/kit.js          Lighting, sculpting and fur
   lib/*.js              Tiny helpers (safe HTML templating, springs, storage)
 ```
@@ -78,5 +81,6 @@ It also works as-is on Netlify, Vercel or any static host.
 - Semantic landmarks, skip link, visible focus, `aria-current` on the active nav link, `aria-pressed` on moods.
 - Honours `prefers-reduced-motion`: the animals hold still and scroll animations are off.
 - 3D loads after the text, only draws what's on screen, and lowers its resolution on slow devices.
-- Without WebGL the page still works, just without the animals.
+- Without WebGL the page still works, with flat lettering and no animals.
+- Phone tilt needs https; iPhones ask for permission first (a button appears in the hero).
 - Theme and mood are remembered per visitor (localStorage, safely wrapped).

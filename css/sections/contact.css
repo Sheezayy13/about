@@ -57,7 +57,7 @@
 .contact-item__value {
   min-width: 0;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: var(--display-weight);
   font-size: clamp(0.8rem, 4.1vw, 2.5rem);
   line-height: 1.15;
   overflow-wrap: anywhere;

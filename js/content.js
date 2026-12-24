@@ -35,6 +35,8 @@ const content = {
     primaryAction: { label: 'See my work', href: '#work' },
     moodPrompt: 'Set the mood',
     caption: 'My feelings, in animal form. Tap one to change the mood.',
+    tiltButton: 'Turn on tilt', // only iPhones need to ask
+    tiltHint: 'Then tilt your phone!',
   },
 
   about: {

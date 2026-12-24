@@ -28,9 +28,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: var(--display-weight);
   line-height: 1.02;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   text-wrap: balance;
 }
 
@@ -170,6 +170,11 @@ em {
   transform: none;
 }
 
+/* Leaning text (js/features/tilt.js) never makes the page scroll sideways */
+.has-tilt main {
+  overflow-x: clip;
+}
+
 /* --------------------------------------------------------------------------
    The animals' canvas
    -------------------------------------------------------------------------- */
@@ -186,7 +191,12 @@ em {
 }
 
 .is-over-character {
-  cursor: pointer;
+  cursor: grab;
+}
+
+.is-holding {
+  cursor: grabbing;
+  user-select: none;
 }
 
 /* --------------------------------------------------------------------------
