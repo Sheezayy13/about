@@ -2,8 +2,8 @@
  * Phone tilt. Reads which way is down from the motion sensor, leans the page's
  * headings with it, and shares it with the 3D stage through `tilt`.
  *
- * Android just works. iPhones ask for permission, and only after a tap, so a
- * [data-tilt-button] is shown there. Sensors need https.
+ * Android just works. Apple makes iPhones ask first, and only after a tap, so
+ * there the visitor's first tap anywhere brings up the question. Needs https.
  */
 import { Spring } from '../lib/spring.js';
 
@@ -24,6 +24,8 @@ const clamp = (value, limit = 1) => max(-limit, min(limit, value));
 const raw = { x: 0, y: 1 };
 const normal = { x: 0, y: null }; // how the visitor holds the phone; follows them slowly
 
+const showHint = (which) => document.querySelectorAll('[data-tilt-hint]').forEach((hint) => (hint.hidden = hint.dataset.tiltHint !== which));
+
 function read(event) {
   if (event.beta === null || event.gamma === null) return;
   const beta = (event.beta * PI) / 180;
@@ -39,8 +41,7 @@ function read(event) {
   tilt.gx = raw.x;
   tilt.gy = normal.y = raw.y;
   document.documentElement.classList.add('has-tilt');
-  document.querySelectorAll('[data-tilt-button]').forEach((button) => (button.hidden = true));
-  document.querySelectorAll('[data-tilt-hint]').forEach((hint) => (hint.hidden = false));
+  showHint('ready');
   follow();
 }
 
@@ -85,10 +86,35 @@ export function initTilt() {
   if (!Sensor || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   window.addEventListener('deviceorientation', read);
 
-  const button = document.querySelector('[data-tilt-button]');
-  if (!button || typeof Sensor.requestPermission !== 'function' || !window.matchMedia('(pointer: coarse)').matches) return;
-  const offer = () => (button.hidden = tilt.live);
-  button.addEventListener('click', () => Sensor.requestPermission().catch(() => {}).then(() => (button.hidden = true)));
-  // Works without a tap when the visitor already said yes on this visit.
-  Sensor.requestPermission().then((answer) => answer !== 'granted' && offer(), offer);
+  if (typeof Sensor.requestPermission !== 'function' || !window.matchMedia('(pointer: coarse)').matches) return;
+
+  // iPhones only: Apple's own question has to follow a tap, so the first tap anywhere asks it.
+  const waitForTap = () => {
+    if (tilt.live) return;
+    showHint('ask');
+    let from = null;
+    let asking = false;
+    const start = ({ touches }) => (from = touches.length === 1 ? [touches[0].clientX, touches[0].clientY] : null);
+    const end = ({ changedTouches: [touch], target }) => {
+      const scrolled = !from || Math.hypot(touch.clientX - from[0], touch.clientY - from[1]) > 10;
+      // Never get in the way of someone downloading the CV, calling or leaving.
+      if (asking || scrolled || target.closest?.('a:not([href^="#"])')) return;
+      asking = true;
+      Sensor.requestPermission().then(
+        () => {
+          stop();
+          if (!tilt.live) showHint(null);
+        },
+        () => (asking = false), // didn't count as a tap; wait for the next one
+      );
+    };
+    const stop = () => {
+      window.removeEventListener('touchstart', start);
+      window.removeEventListener('touchend', end);
+    };
+    window.addEventListener('touchstart', start, { passive: true });
+    window.addEventListener('touchend', end, { passive: true });
+  };
+  // No question at all when they already said yes on this visit.
+  Sensor.requestPermission().then((answer) => answer !== 'granted' && waitForTap(), waitForTap);
 }

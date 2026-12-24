@@ -37,8 +37,7 @@ export default {
                   `,
                 )}
               </div>
-              <p class="hero__caption">${hero.caption} <span data-tilt-hint hidden>${hero.tiltHint}</span></p>
-              <button class="button button--ghost hero__tilt" type="button" data-tilt-button hidden>${hero.tiltButton}</button>
+              <p class="hero__caption">${hero.caption} <span data-tilt-hint="ready" hidden>${hero.tiltHint}</span><span data-tilt-hint="ask" hidden>${hero.tiltAsk}</span></p>
             </div>
           </div>
         </div>

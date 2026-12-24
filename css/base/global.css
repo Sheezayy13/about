@@ -194,6 +194,14 @@ em {
   cursor: grab;
 }
 
+/* iPhones only report taps on things that look tappable; the animals need them everywhere */
+@media (pointer: coarse) {
+  main {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
 .is-holding {
   cursor: grabbing;
   user-select: none;

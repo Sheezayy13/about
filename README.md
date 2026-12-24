@@ -82,5 +82,5 @@ It also works as-is on Netlify, Vercel or any static host.
 - Honours `prefers-reduced-motion`: the animals hold still and scroll animations are off.
 - 3D loads after the text, only draws what's on screen, and lowers its resolution on slow devices.
 - Without WebGL the page still works, with flat lettering and no animals.
-- Phone tilt needs https; iPhones ask for permission first (a button appears in the hero).
+- Phone tilt needs https; Apple makes iPhones ask first, so there the first tap anywhere brings up the question.
 - Theme and mood are remembered per visitor (localStorage, safely wrapped).

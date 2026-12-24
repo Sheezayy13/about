@@ -78,14 +78,6 @@
   color: var(--text-muted);
 }
 
-.hero__tilt {
-  margin-top: var(--space-4);
-}
-
-.hero__tilt[hidden] {
-  display: none;
-}
-
 @media (min-width: 60rem) {
   .hero__below {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
