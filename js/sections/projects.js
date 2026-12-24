@@ -1,15 +1,7 @@
-import { html, pad } from '../lib/html.js';
+import { html } from '../lib/html.js';
 import { section } from '../components/section.js';
-import { coverArt } from '../components/cover-art.js';
 import { tagList } from '../components/tag-list.js';
 import { icon } from '../components/icons.js';
-
-function cover(project) {
-  if (project.image) {
-    return html`<img src="${project.image}" alt="" loading="lazy" decoding="async" />`;
-  }
-  return coverArt(project.id);
-}
 
 function links(project) {
   if (!project.links?.length) return '';
@@ -27,23 +19,22 @@ function links(project) {
   `;
 }
 
+/** The title is the picture: full-width poster lettering (js/features/lettering.js). */
 export default {
   id: 'work',
   key: 'projects',
 
-  render(projects, { index }) {
+  render(projects) {
     const body = html`
       <ul class="projects" role="list">
         ${projects.items.map(
-          (project, i) => html`
-            <li class="project" data-reveal>
-              <article class="project__card" aria-labelledby="project-${project.id}">
-                <div class="project__cover">${cover(project)}</div>
-                <div class="project__body">
-                  <span class="project__index">${pad(i + 1)}</span>
-                  <h3 class="project__title" id="project-${project.id}">${project.title}</h3>
+          (project) => html`
+            <li class="project" data-ledge>
+              <article aria-labelledby="project-${project.id}">
+                <h3 class="project__title" id="project-${project.id}" data-poster data-lines="2" data-lines-small="3">${project.title}</h3>
+                <div class="project__body" data-reveal>
                   <p class="project__summary">${project.summary}</p>
-                  ${tagList(project.tags)} ${links(project)}
+                  <div class="project__more">${tagList(project.tags)} ${links(project)}</div>
                 </div>
               </article>
             </li>
@@ -52,6 +43,6 @@ export default {
       </ul>
     `;
 
-    return section({ id: this.id, index, label: projects.label, title: projects.title, body });
+    return section({ id: this.id, title: projects.title, body });
   },
 };

@@ -27,11 +27,10 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-serif);
-  font-weight: 350;
-  line-height: 1.12;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.02;
   letter-spacing: -0.02em;
-  font-variation-settings: 'SOFT' 100;
   text-wrap: balance;
 }
 
@@ -40,15 +39,13 @@ p {
 }
 
 em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-variation-settings: 'SOFT' 100;
+  font-style: normal;
   color: var(--accent);
 }
 
 ::selection {
   background: var(--m1);
-  color: #1f1d22;
+  color: #0a0a14;
 }
 
 :focus-visible {
@@ -63,6 +60,7 @@ em {
 
 .container {
   width: 100%;
+  min-width: 0;
   max-width: calc(var(--container) + var(--gutter) * 2);
   margin-inline: auto;
   padding-inline: var(--gutter);
@@ -70,54 +68,28 @@ em {
 
 /* Shared section frame (see js/components/section.js) */
 .section {
-  padding-block: var(--space-section);
+  padding-top: var(--space-section);
 }
 
-.section + .section {
-  padding-top: 0;
+.section__frame {
+  position: relative;
+  border-top: 1px solid var(--line-strong);
+  padding-top: var(--space-7);
 }
 
-.section__grid {
-  display: grid;
-  gap: var(--space-5);
-  border-top: 1px solid var(--line);
-  padding-top: var(--space-6);
-}
-
-.section__label {
-  display: flex;
-  gap: var(--space-3);
-  align-items: baseline;
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.section__index {
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
+/* The mood's animal waits here, sitting on the line (js/three/stage.js) */
+.section__companion {
+  position: absolute;
+  top: 0;
+  right: 2%;
+  width: 2.75rem;
+  height: 1px;
 }
 
 .section__title {
-  font-size: var(--text-2xl);
-  max-width: 22ch;
-  margin-bottom: var(--space-7);
-}
-
-@media (min-width: 60rem) {
-  .section__grid {
-    grid-template-columns: 13rem minmax(0, 1fr);
-    gap: var(--space-6);
-  }
-
-  .section__label {
-    position: sticky;
-    top: calc(var(--header-height) + var(--space-6));
-    align-self: start;
-    padding-top: 0.9em;
-  }
+  max-width: 19ch;
+  margin-bottom: var(--space-8);
+  font-size: var(--text-3xl);
 }
 
 /* --------------------------------------------------------------------------
@@ -169,15 +141,75 @@ em {
 
 .has-reveal [data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
+  translate: 0 28px;
   transition:
-    opacity var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms),
-    transform var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms);
+    opacity var(--duration) var(--ease-out) var(--reveal-delay, 0ms),
+    translate var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms);
 }
 
 .has-reveal [data-reveal].is-visible {
   opacity: 1;
+  translate: none;
+}
+
+.word {
+  display: inline-block;
+}
+
+.has-reveal [data-words] .word {
+  opacity: 0;
+  transform: translateY(0.6em);
+  transform-origin: 0 100%;
+  transition:
+    opacity 0.3s ease var(--word-delay),
+    transform 0.8s var(--ease-out) var(--word-delay);
+}
+
+.has-reveal [data-words].is-visible .word {
+  opacity: 1;
   transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   The animals' canvas
+   -------------------------------------------------------------------------- */
+
+.stage {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 20;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  max-width: none;
+  pointer-events: none;
+}
+
+.is-over-character {
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Mood change: new colours splash out from the tap (js/features/mood.js)
+   -------------------------------------------------------------------------- */
+
+.is-splashing::view-transition-old(root),
+.is-splashing::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.is-splashing::view-transition-new(root) {
+  animation: splash 0.85s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+@keyframes splash {
+  from {
+    clip-path: circle(0 at var(--splash-x) var(--splash-y));
+  }
+  to {
+    clip-path: circle(var(--splash-r) at var(--splash-x) var(--splash-y));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -186,6 +218,6 @@ em {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
   }
 }

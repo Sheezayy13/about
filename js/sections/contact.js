@@ -6,12 +6,15 @@ export default {
   id: 'contact',
   key: 'contact',
 
-  render(contact, { index, content }) {
+  render(contact, { content }) {
     const { person } = content;
 
     const body = html`
       <p class="contact__text" data-reveal>${contact.text}</p>
 
+      <div class="contact__gang" aria-hidden="true">
+        ${['calm', 'bold', 'dreamy'].map((id) => html`<span data-perch="${id}"></span>`)}
+      </div>
       <ul class="contact-list" role="list" data-reveal>
         <li class="contact-item">
           <span class="contact-item__label">${icon('mail')} Email</span>
@@ -34,6 +37,6 @@ export default {
       <p class="visually-hidden" role="status" data-copy-status></p>
     `;
 
-    return section({ id: this.id, index, label: contact.label, title: contact.title, body, className: 'section--contact' });
+    return section({ id: this.id, title: contact.title, body, className: 'section--contact', companion: false, poster: [2, 3] });
   },
 };

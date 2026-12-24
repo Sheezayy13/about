@@ -1,11 +1,11 @@
-import { html, pad } from '../lib/html.js';
+import { html } from '../lib/html.js';
 import { section } from '../components/section.js';
 
 export default {
   id: 'about',
   key: 'about',
 
-  render(about, { index }) {
+  render(about) {
     const body = html`
       <div class="about__text" data-reveal>
         ${about.paragraphs.map((text) => html`<p>${text}</p>`)}
@@ -13,17 +13,16 @@ export default {
 
       <ul class="sides" role="list">
         ${about.sides.map(
-          (side, i) => html`
-            <li class="side" data-reveal>
-              <span class="side__index">${pad(i + 1)}</span>
+          (side) => html`
+            <li class="side" data-ledge>
               <h3 class="side__title">${side.title}</h3>
-              <p class="side__text">${side.text}</p>
+              <p class="side__text" data-reveal>${side.text}</p>
             </li>
           `,
         )}
       </ul>
 
-      <dl class="facts">
+      <dl class="facts" data-ledge>
         ${about.facts.map(
           (fact) => html`
             <div class="fact" data-reveal>
@@ -35,6 +34,6 @@ export default {
       </dl>
     `;
 
-    return section({ id: this.id, index, label: about.label, title: about.title, body });
+    return section({ id: this.id, title: about.title, body });
   },
 };

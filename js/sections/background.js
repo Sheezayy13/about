@@ -5,9 +5,9 @@ export default {
   id: 'background',
   key: 'background',
 
-  render(background, { index }) {
+  render(background) {
     const body = html`
-      <div class="background">
+      <div class="background" data-ledge>
         <div class="background__column" data-reveal>
           <h3 class="background__heading">Education</h3>
           <ul class="entry-list" role="list">
@@ -53,6 +53,6 @@ export default {
       </div>
     `;
 
-    return section({ id: this.id, index, label: background.label, title: background.title, body });
+    return section({ id: this.id, title: background.title, body });
   },
 };

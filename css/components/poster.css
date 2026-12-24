@@ -1,0 +1,61 @@
+/* Poster lettering (js/features/lettering.js). The script sets the font size. */
+
+[data-poster] {
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-wrap: nowrap;
+  opacity: 0;
+}
+
+.has-lettering [data-poster] {
+  opacity: 1;
+}
+
+.poster {
+  display: block;
+}
+
+.poster__line {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.poster__word,
+.poster__letter {
+  display: inline-block;
+}
+
+.poster__letter {
+  position: relative;
+}
+
+.poster__word.is-strong {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .poster__letter {
+    opacity: 0;
+    transform: translateY(0.35em);
+    transition:
+      opacity 0.35s ease calc(var(--i) * 28ms),
+      transform 0.9s var(--ease-out) calc(var(--i) * 28ms);
+  }
+
+  .is-risen .poster__letter {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The bottom edge of a seat is where an animal's feet go */
+.poster__seat {
+  position: absolute;
+  left: 50%;
+  width: clamp(2.5rem, 3.6vw, 3.25rem);
+  height: 1px;
+  translate: -50% 0;
+  pointer-events: none;
+}

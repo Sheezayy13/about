@@ -1,26 +1,27 @@
 import { html } from '../lib/html.js';
 import { section } from '../components/section.js';
-import { tagList } from '../components/tag-list.js';
 
 export default {
   id: 'skills',
   key: 'skills',
 
-  render(skills, { index }) {
+  render(skills) {
     const body = html`
       <div class="skills">
         ${skills.groups.map(
           (group) => html`
-            <div class="skill-group" data-reveal>
+            <div class="skill-group" data-ledge>
               <h3 class="skill-group__title">${group.title}</h3>
-              ${group.featured ? html`<p class="skill-group__featured">${group.featured}</p>` : ''}
-              ${tagList(group.items)}
+              <ul class="skill-group__items" role="list" data-reveal>
+                ${group.featured ? html`<li class="is-featured">${group.featured}</li>` : ''}
+                ${group.items.map((item) => html`<li>${item}</li>`)}
+              </ul>
             </div>
           `,
         )}
       </div>
     `;
 
-    return section({ id: this.id, index, label: skills.label, title: skills.title, body });
+    return section({ id: this.id, title: skills.title, body });
   },
 };

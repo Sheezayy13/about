@@ -1,6 +1,6 @@
 import { html } from '../lib/html.js';
 
-/** A row of small pill tags. Renders nothing for an empty/missing list. */
+/** A quiet, comma-separated line of tags. Renders nothing for an empty/missing list. */
 export function tagList(tags = [], { className = '' } = {}) {
   if (!tags.length) return '';
 

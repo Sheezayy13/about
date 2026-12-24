@@ -4,10 +4,10 @@ import { header } from './components/header.js';
 import { footer } from './components/footer.js';
 import { initTheme } from './features/theme.js';
 import { initMood } from './features/mood.js';
-import { initAura } from './features/aura.js';
 import { initNav } from './features/nav.js';
 import { initReveal } from './features/reveal.js';
 import { initCopy } from './features/copy.js';
+import { initLettering } from './features/lettering.js';
 
 function renderPage() {
   const navLinks = [];
@@ -29,11 +29,17 @@ function renderPage() {
 
 renderPage();
 initTheme();
-initMood(content.moods);
+const setMood = initMood(content.moods);
 initNav();
 initReveal();
 initCopy();
-initAura(document.querySelector('[data-aura]'));
+const lettersReady = initLettering();
+
+// The animals load after the lettering they sit on. If WebGL or the CDN isn't
+// available the page simply works without them.
+Promise.all([import('./three/stage.js'), lettersReady])
+  .then(([{ initStage }]) => initStage({ moods: content.moods.map((mood) => mood.id), setMood }))
+  .catch((error) => console.warn('Animals unavailable:', error));
 
 // Content is rendered by JS, so jump to a #hash in the URL once it exists.
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });

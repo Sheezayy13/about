@@ -4,7 +4,7 @@
  * A section module is `{ id, key, render(data, { content, index }) }` where
  *  - id    → the element id / URL hash (#work)
  *  - key   → which block of content.js it renders
- *  - index → its number on the page (only blocks with a `label` are numbered and linked in the nav)
+ *  - index → its number on the page (only blocks with a `label` count, and only those are linked in the nav)
  */
 import hero from './hero.js';
 import about from './about.js';

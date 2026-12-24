@@ -6,17 +6,17 @@ export default {
   id: 'experience',
   key: 'experience',
 
-  render(experience, { index }) {
+  render(experience) {
     const body = html`
       <ol class="timeline" role="list">
         ${experience.items.map(
           (job) => html`
-            <li class="timeline__item" data-reveal>
+            <li class="timeline__item" data-ledge>
               <div class="timeline__meta">
                 <span class="timeline__org">${job.org}</span>
                 <span class="timeline__period">${job.period}</span>
               </div>
-              <div class="timeline__content">
+              <div class="timeline__content" data-reveal>
                 <h3 class="timeline__role">${job.role}</h3>
                 <ul class="timeline__highlights">
                   ${job.highlights.map((point) => html`<li>${point}</li>`)}
@@ -29,6 +29,6 @@ export default {
       </ol>
     `;
 
-    return section({ id: this.id, index, label: experience.label, title: experience.title, body });
+    return section({ id: this.id, title: experience.title, body });
   },
 };

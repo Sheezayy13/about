@@ -1,40 +1,27 @@
 /* Contact: closing statement and ways to reach out */
 
-.section--contact {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+/* The three animals wait here together, sitting on this line */
+.contact__gang {
+  display: flex;
+  gap: 1.75rem;
+  align-items: flex-end;
+  height: 5.5rem;
+  margin-top: var(--space-6);
 }
 
-/* A quiet echo of the hero aura */
-.section--contact::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  /* Ellipses stay inside the section so the glow fades out before the footer */
-  background:
-    radial-gradient(32% 42% at 66% 52%, color-mix(in srgb, var(--m1) 55%, transparent), transparent),
-    radial-gradient(28% 38% at 80% 62%, color-mix(in srgb, var(--m3) 50%, transparent), transparent);
-  opacity: var(--glow-opacity);
-  filter: var(--art-filter);
-  pointer-events: none;
-}
-
-.section--contact .section__title {
-  font-size: var(--text-3xl);
-  max-width: 16ch;
-  margin-bottom: var(--space-5);
+.contact__gang > span {
+  width: 3.1rem;
+  height: 1px;
 }
 
 .contact__text {
+  margin-top: var(--space-7);
   max-width: 44ch;
   font-size: var(--text-lg);
   color: var(--text-muted);
 }
 
 .contact-list {
-  margin-top: var(--space-7);
   border-bottom: 1px solid var(--line);
 }
 
@@ -47,15 +34,18 @@
   border-top: 1px solid var(--line);
 }
 
+/* Room for the characters' dangling feet */
+.contact-item:first-child {
+  padding-top: 2.5rem;
+}
+
 .contact-item__label {
   grid-column: 1 / -1;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 
@@ -66,9 +56,10 @@
 
 .contact-item__value {
   min-width: 0;
-  font-family: var(--font-serif);
-  font-size: var(--text-xl);
-  font-variation-settings: 'SOFT' 100;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.8rem, 4.1vw, 2.5rem);
+  line-height: 1.15;
   overflow-wrap: anywhere;
   text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;

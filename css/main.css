@@ -12,6 +12,7 @@
 
 @import url('components/header.css') layer(components);
 @import url('components/button.css') layer(components);
+@import url('components/poster.css') layer(components);
 @import url('components/tag.css') layer(components);
 @import url('components/mood-picker.css') layer(components);
 

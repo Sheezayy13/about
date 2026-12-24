@@ -1,21 +1,20 @@
-import { html, rich, pad } from '../lib/html.js';
+import { html, rich } from '../lib/html.js';
 
 /**
- * Shared frame for every content section: a small numbered label on the left,
- * title + body on the right. Keeps all sections visually consistent.
+ * Shared frame for every content section: a hairline the mood's animal can sit
+ * on, a large title, then the body. `poster` titles fill the full width.
  */
-export function section({ id, index, label, title, body, className = '' }) {
+export function section({ id, title, body, className = '', companion = true, poster = null }) {
   const titleId = `${id}-title`;
 
   return html`
     <section class="section ${className}" id="${id}" aria-labelledby="${titleId}">
-      <div class="container section__grid">
-        <p class="section__label" data-reveal>
-          <span class="section__index">${pad(index)}</span>
-          <span>${label}</span>
-        </p>
-        <div class="section__body">
-          <h2 class="section__title" id="${titleId}" data-reveal>${rich(title)}</h2>
+      <div class="container">
+        <div class="section__frame">
+          ${companion ? html`<span class="section__companion" data-companion aria-hidden="true"></span>` : ''}
+          ${poster
+            ? html`<h2 class="section__poster" id="${titleId}" data-poster data-lines="${poster[0]}" data-lines-small="${poster[1]}">${rich(title)}</h2>`
+            : html`<h2 class="section__title" id="${titleId}" data-words>${rich(title)}</h2>`}
           ${body}
         </div>
       </div>

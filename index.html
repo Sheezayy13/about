@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-mood="calm">
+<html lang="en" data-theme="dark" data-mood="bold">
 
 <head>
   <meta charset="utf-8" />
@@ -8,7 +8,7 @@
   <title>Sheeza Tariq — Designer, Strategist & Product Builder</title>
   <meta name="description"
     content="Sheeza Tariq is a digital designer and business developer studying Digital Forensics & Cyber Security, blending visual art, AI automation and code." />
-  <meta name="theme-color" content="#fbf9f6" />
+  <meta name="theme-color" content="#070a1c" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Sheeza Tariq — Designer, Strategist & Builder" />
@@ -19,8 +19,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..500,100&family=Manrope:wght@400..700&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Manrope:wght@400..700&display=swap" />
   <link rel="stylesheet" href="css/main.css" />
+
+  <!-- three.js draws the animals (js/three/). Without it the page still works, just without them. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.core.min.js" />
+
+  <!-- Fetch the page's own scripts together instead of one after another -->
+  <link rel="modulepreload" href="js/main.js" />
+  <link rel="modulepreload" href="js/content.js" />
+  <link rel="modulepreload" href="js/sections/index.js" />
+  <link rel="modulepreload" href="js/features/lettering.js" />
+  <link rel="modulepreload" href="js/lib/spring.js" />
+  <link rel="modulepreload" href="js/three/stage.js" />
+  <link rel="modulepreload" href="js/three/characters.js" />
+  <link rel="modulepreload" href="js/three/kit.js" />
 
   <!-- Apply saved theme + mood before first paint to avoid a flash.
          Storage keys must match js/lib/storage.js -->
@@ -33,9 +56,7 @@
         theme = localStorage.getItem('st-theme');
         mood = localStorage.getItem('st-mood');
       } catch (e) { }
-      if (theme !== 'light' && theme !== 'dark') {
-        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
+      if (theme !== 'light' && theme !== 'dark') theme = 'dark';
       root.dataset.theme = theme;
       if (mood) root.dataset.mood = mood;
     })();

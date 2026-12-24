@@ -6,8 +6,8 @@
  *  - add a job       → push an object into `experience.items`
  *  - add a skill     → add a string to the right `skills.groups[].items`
  *
- * Any block with a `label` gets a numbered heading and a link in the navigation.
- * Fields marked "rich" support *asterisks* for emphasis (rendered as italic serif).
+ * Any block with a `label` gets a link in the navigation.
+ * Fields marked "rich" support *asterisks* for emphasis (shown in the mood colour).
  */
 
 const content = {
@@ -34,7 +34,7 @@ const content = {
     tagline: 'I give feelings a *shape* — through design, art and a little bit of code.', // rich
     primaryAction: { label: 'See my work', href: '#work' },
     moodPrompt: 'Set the mood',
-    caption: 'The colours behind my name are a live piece — pick a mood to change them.',
+    caption: 'My feelings, in animal form. Tap one to change the mood.',
   },
 
   about: {
@@ -100,7 +100,6 @@ const content = {
     /**
      * Optional fields per project:
      *  - links: [{ label, href }]   → links under the description
-     *  - image: 'assets/…'          → replaces the generated cover art
      */
     items: [
       {

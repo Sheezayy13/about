@@ -1,13 +1,12 @@
-import { STORAGE_KEYS, load, save } from '../lib/storage.js';
+import { STORAGE_KEYS, save } from '../lib/storage.js';
 
 /**
  * Light/dark theme.
  * The inline boot script in index.html sets data-theme before first paint (no flash).
- * A stored value means the visitor chose explicitly; otherwise we follow the OS setting.
+ * The site is dark by default; a stored value means the visitor chose explicitly.
  */
 
 const root = document.documentElement;
-const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
 export const getTheme = () => root.dataset.theme;
 
@@ -33,12 +32,7 @@ export function initTheme() {
     sync();
   });
 
-  // Follow OS changes only while the visitor hasn't picked a theme themselves.
-  systemDark.addEventListener('change', (event) => {
-    if (load(STORAGE_KEYS.theme)) return;
-    applyTheme(event.matches ? 'dark' : 'light');
-    sync();
-  });
+  document.addEventListener('moodchange', sync);
 
   sync();
 }
